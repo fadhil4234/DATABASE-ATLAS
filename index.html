@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Database Atlas - platform belajar database interaktif.">
+    <title>Database Atlas | Explore Database</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav-wrapper container">
+        <a href="#home" class="brand">DATABASE<span>ATLAS.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#cases">Materials</a></li>
+            <li><a href="#designer">Table Architect</a></li>
+            <li><a href="#dictionary">Dictionary</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero hero-editorial" id="home">
+        <div class="container hero-content">
+            <span class="hero-label">DATABASE KNOWLEDGE PLATFORM</span>
+            <h1>Understand Data.<br><span>Build Knowledge.</span></h1>
+            <p>
+                Pelajari konsep database, pahami struktur data,
+                dan praktikkan pengetahuanmu melalui fitur interaktif.
+            </p>
+            <div class="hero-actions">
+                <a href="#cases" class="btn btn-primary">Explore Materials →</a>
+                <a href="#about" class="btn btn-outline">About Platform</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <div class="section-heading">
+                <span>YOUR LEARNING SPACE</span>
+                <h2>Learning Overview</h2>
+                <p>Pantau perkembangan belajarmu melalui ringkasan berikut.</p>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <p>Total Materials</p>
+                    <h3 id="totalMateri">0</h3>
+                </article>
+                <article class="stat-card">
+                    <p>Completed Materials</p>
+                    <h3 id="materiSelesai">0</h3>
+                </article>
+                <article class="stat-card">
+                    <p>Dictionary Terms</p>
+                    <h3 id="totalIstilah">0</h3>
+                </article>
+                <article class="stat-card">
+                    <p>Best Quiz Score</p>
+                    <h3 id="nilaiKuis">0</h3>
+                </article>
+            </div>
+
+            <div class="progress-panel">
+                <div class="progress-info">
+                    <strong>Learning Progress</strong>
+                    <p id="progressText">0 dari 11 materi selesai</p>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section id="cases">
+        <div class="container">
+            <div class="section-heading">
+                <span>KNOWLEDGE LIBRARY</span>
+                <h2>Explore Database Materials</h2>
+                <p>Pilih materi untuk mempelajari konsep database lebih dalam.</p>
+            </div>
+
+            <div class="material-tools">
+                <div class="search-box">
+                    <input type="search" id="searchInput"
+                           placeholder="Cari materi database...">
+                </div>
+
+                <div class="category-filter" id="categoryList">
+                    <button class="category-btn active" data-category="all">Semua</button>
+                    <button class="category-btn" data-category="fundamental">Dasar</button>
+                    <button class="category-btn" data-category="design">Desain</button>
+                    <button class="category-btn" data-category="sql">SQL</button>
+                </div>
+            </div>
+
+            <div id="materiContainer" class="materials-grid"></div>
+            <p id="emptyMaterials" class="empty-message" hidden>Materi tidak ditemukan.</p>
+        </div>
+    </section>
+
+    <!-- TABLE ARCHITECT -->
+    <section class="architect-section" id="designer">
+        <div class="container">
+            <div class="section-heading">
+                <span>INTERACTIVE WORKSPACE</span>
+                <h2>Table Architect</h2>
+                <p>Buat rancangan tabel sederhana dan lihat hasil perintah SQL-nya.</p>
+            </div>
+
+            <div class="architect-layout">
+                <div class="architect-panel">
+                    <h3>Table Configuration</h3>
+
+                    <div class="form-group">
+                        <label for="tableName">Nama Tabel</label>
+                        <input type="text" id="tableName" value="siswa"
+                               placeholder="Contoh: siswa">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="columnName">Nama Kolom</label>
+                        <input type="text" id="columnName"
+                               placeholder="Contoh: nama">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="columnType">Tipe Data</label>
+                        <select id="columnType">
+                            <option value="VARCHAR(100)">VARCHAR(100)</option>
+                            <option value="INT">INT</option>
+                            <option value="TEXT">TEXT</option>
+                            <option value="DATE">DATE</option>
+                            <option value="DECIMAL(10,2)">DECIMAL(10,2)</option>
+                            <option value="BOOLEAN">BOOLEAN</option>
+                        </select>
+                    </div>
+
+                    <div class="architect-actions">
+                        <button class="btn btn-primary" id="addColumn">Tambah Kolom</button>
+                        <button class="btn btn-outline" id="resetTable">Reset</button>
+                    </div>
+                    <p class="form-message" id="tableMessage"></p>
+                </div>
+
+                <div class="table-preview">
+                    <h3>Table Preview</h3>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Data Type</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="sql-output">
+                        <h3>Generated SQL</h3>
+                        <pre id="sqlOutput"></pre>
+                        <button class="btn btn-primary" id="copySQL">Copy SQL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DICTIONARY -->
+    <section id="dictionary">
+        <div class="container">
+            <div class="section-heading">
+                <span>DATABASE GLOSSARY</span>
+                <h2>Data Dictionary</h2>
+                <p>Kenali istilah-istilah penting yang sering digunakan dalam database.</p>
+            </div>
+
+            <div class="dictionary-search">
+                <input type="search" id="dictionarySearch"
+                       placeholder="Cari istilah...">
+            </div>
+
+            <div id="dictionaryContainer" class="dictionary-grid"></div>
+            <p id="emptyDictionary" class="empty-message" hidden>Istilah tidak ditemukan.</p>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="section-heading">
+                <span>TEST YOUR KNOWLEDGE</span>
+                <h2>Database Quiz</h2>
+                <p>Uji pemahamanmu dengan menjawab lima pertanyaan berikut.</p>
+            </div>
+
+            <div class="quiz-card" id="quizCard">
+                <div class="quiz-top">
+                    <span id="quizNumber">Pertanyaan 1/5</span>
+                    <span id="quizScore">Skor: 0</span>
+                </div>
+
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgressBar"></div>
+                </div>
+
+                <h3 id="questionText"></h3>
+                <div class="answer-list" id="answerList"></div>
+                <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+                <button class="btn btn-primary" id="nextQuestion" disabled>
+                    Pertanyaan Berikutnya
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="section-heading">
+                <span>ABOUT THIS PROJECT</span>
+                <h2>About Database Atlas</h2>
+            </div>
+            <div class="about-content">
+                <p>
+                    Database Atlas merupakan platform pembelajaran interaktif
+                    yang dirancang untuk membantu pengguna memahami konsep,
+                    desain, dan penggunaan database.
+                </p>
+                <p>
+                    Platform ini menyediakan materi pembelajaran, perancang
+                    tabel sederhana, kamus istilah, dan kuis untuk menguji
+                    pemahaman.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 Database Atlas. Database Learning Platform.</p>
+    </div>
+</footer>
+
+<!-- MATERIAL MODAL -->
+<div class="modal" id="materiModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal" aria-label="Tutup">&times;</button>
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+        <button class="btn btn-primary" id="completeMateri">Tandai Selesai</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
